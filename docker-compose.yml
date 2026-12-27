@@ -1,0 +1,12 @@
+services:
+  ai-document-assistant:
+  #Builds  Docker image
+    build: .
+    container_name: ai-document-assistant
+    # Connects host and container ports
+    ports:
+      - "8000:8000"
+    # Loads  .env variables  
+    env_file:
+      - .env
+    restart: unless-stopped
